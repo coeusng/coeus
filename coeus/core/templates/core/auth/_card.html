@@ -1,0 +1,10 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block body %}
+<div class="auth-page">
+  <div class="auth-card">
+    <a href="/" class="auth-logo"><img src="{% static 'img/coeuslogo.jpeg' %}" alt="COEUS" class="auth-logo-img" /></a>
+    {% block card %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

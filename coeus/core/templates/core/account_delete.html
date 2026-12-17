@@ -1,0 +1,20 @@
+{% extends "core/auth/_card.html" %}
+{% block title %}Delete account — COEUS{% endblock %}
+{% block card %}
+<h1 class="auth-title">Delete your account</h1>
+<p class="auth-sub">This permanently deletes your account and everything in it: journal, mood history, safety plan, assessments, messages and appointments. It can't be undone.</p>
+{% if error %}<div class="alert alert-error">⚠ {{ error }}</div>{% endif %}
+<form method="post" novalidate>
+  {% csrf_token %}
+  <div class="field">
+    <label for="id_password">Your password</label>
+    <input type="password" name="password" id="id_password" autocomplete="current-password" required>
+  </div>
+  <div class="field">
+    <label for="id_confirm">Type DELETE to confirm</label>
+    <input type="text" name="confirm" id="id_confirm" autocomplete="off" required>
+  </div>
+  <button type="submit" class="btn btn-primary btn-block" style="background:#dc2626;border-color:#dc2626;">Permanently delete my account</button>
+</form>
+<p class="auth-switch"><a href="{% url 'dashboard' %}">← Keep my account</a></p>
+{% endblock %}
