@@ -3842,3 +3842,143 @@ footer {
     flex-direction: column;
   }
 }
+/* ===========================
+   HOMEPAGE: single feature, practitioners, crisis, FAQ, closing CTA
+=========================== */
+
+.bento-grid--single {
+  display: block;
+}
+
+.bento-card--feature {
+  width: 100%;
+  text-align: center;
+  align-items: center;
+  padding: 3rem 2rem;
+}
+
+.practitioners-section {
+  background: var(--primary-canvas);
+  padding: 0 0 6rem;
+}
+
+.practitioners-card {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+  align-items: center;
+  padding: 3rem 2rem;
+}
+
+.practitioners-card .bento-desc {
+  max-width: 620px;
+  font-size: 1.05rem;
+}
+
+.crisis-section {
+  background: var(--primary-canvas);
+  padding: 3rem 0;
+}
+
+h2.crisis-banner-title {
+  font-family: inherit;
+  font-size: 1.1rem;
+}
+
+.crisis-banner-text {
+  font-size: 0.9rem;
+}
+
+.crisis-banner-btn {
+  font-size: 0.95rem;
+  padding: 0.7rem 1.4rem;
+  justify-content: center;
+}
+
+.faq-section {
+  background: var(--mist-green);
+  padding: 6rem 0;
+}
+
+.faq-list {
+  max-width: 760px;
+  margin: 2.5rem auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.faq-item {
+  background: var(--primary-canvas);
+  border: 1px solid rgba(110, 159, 174, 0.25);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-subtle);
+}
+
+.faq-question {
+  cursor: pointer;
+  list-style: none;
+  padding: 1.2rem 3rem 1.2rem 1.5rem;
+  font-weight: 700;
+  color: var(--deep-teal);
+  position: relative;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question::after {
+  content: "+";
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--coeus-blue);
+}
+
+.faq-item[open] .faq-question::after {
+  content: "−";
+}
+
+.faq-question:focus-visible {
+  outline: 2px solid var(--coeus-blue);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+.faq-answer {
+  padding: 0 1.5rem 1.3rem;
+  color: var(--deep-teal);
+  opacity: 0.85;
+  line-height: 1.7;
+}
+
+.faq-tel {
+  color: var(--coeus-blue);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.closing-cta {
+  background: var(--deep-teal);
+  padding: 6rem 0;
+  text-align: center;
+}
+
+.closing-cta-line {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 2rem;
+  letter-spacing: -0.015em;
+}
+
+.closing-cta .btn-primary,
+.closing-cta .btn-primary:hover {
+  background: #FFFFFF;
+  color: var(--deep-teal);
+}

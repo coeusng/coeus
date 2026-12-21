@@ -251,11 +251,11 @@ PERSONAL_BANK_DETAILS = {
 SUBSCRIPTION_PLANS = {
     "basic": {
         "id": "basic",
-        "name": "Basic",
+        "name": "Steady",
         "price": 25000,
         "duration_days": 30,
         "sessions": 4,
-        "tagline": "Four private conversations a month for steady, personal support.",
+        "tagline": "One a week. A regular place to think out loud.",
         "features": [
             "4 individual sessions a month",
             "Direct appointment scheduling",
@@ -265,12 +265,12 @@ SUBSCRIPTION_PLANS = {
     },
     "pro": {
         "id": "pro",
-        "name": "Pro",
+        "name": "Deeper",
         "price": 45000,
         "duration_days": 30,
         "sessions": 8,
         "popular": True,
-        "tagline": "Eight private conversations a month for deeper, ongoing guidance.",
+        "tagline": "Two a week. For when something is heavy and you want to work through it.",
         "features": [
             "8 individual sessions a month",
             "Twice-weekly session rhythm",
@@ -281,11 +281,11 @@ SUBSCRIPTION_PLANS = {
     },
     "max": {
         "id": "max",
-        "name": "Max",
+        "name": "Intensive",
         "price": 65000,
         "duration_days": 30,
         "sessions": 12,
-        "tagline": "Twelve private conversations a month for comprehensive, intensive care.",
+        "tagline": "Three a week. For a hard season.",
         "features": [
             "12 individual sessions a month",
             "Flexible, comprehensive scheduling",

@@ -418,9 +418,9 @@ class SessionNote(models.Model):
 
 class Subscription(models.Model):
     PLAN_CHOICES = [
-        ("basic", "Basic (₦25,000 / mo)"),
-        ("pro", "Pro (₦45,000 / mo)"),
-        ("max", "Max (₦65,000 / mo)"),
+        ("basic", "Steady (₦25,000 / mo)"),
+        ("pro", "Deeper (₦45,000 / mo)"),
+        ("max", "Intensive (₦65,000 / mo)"),
     ]
     STATUS_CHOICES = [
         ("active", "Active"),

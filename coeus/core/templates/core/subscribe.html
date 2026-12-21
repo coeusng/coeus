@@ -327,13 +327,13 @@
     </div>
   {% endif %}
 
-  <!-- Plans Grid (Strictly 3 Plans: Basic, Pro, Max) -->
+  <!-- Plans Grid (Strictly 3 Plans: Steady, Deeper, Intensive) -->
   <div class="sub-grid">
 
-    <!-- Basic Plan (₦25,000 / 4 sessions) -->
+    <!-- Steady Plan (₦25,000 / 4 sessions) -->
     <div class="plan-card" id="card-basic">
-      <h3 class="plan-name">Basic</h3>
-      <p class="plan-tagline">Four private conversations a month for steady, personal support.</p>
+      <h3 class="plan-name">Steady</h3>
+      <p class="plan-tagline">One a week. A regular place to think out loud.</p>
       <div class="plan-price-wrap">
         <span class="plan-currency">₦</span>
         <span class="plan-price">25,000</span>
@@ -347,17 +347,17 @@
         <li>Access to vetted clinical psychologists</li>
       </ul>
       <button type="button" class="btn btn-outline btn-block select-plan-btn"
-              onclick="selectPlan('basic', 25000, 'Basic Plan')"
+              onclick="selectPlan('basic', 25000, 'Steady Plan')"
               style="font-weight:600;">
-        Choose Basic
+        Choose Steady
       </button>
     </div>
 
-    <!-- Pro Plan (₦45,000 / 8 sessions) -->
+    <!-- Deeper Plan (₦45,000 / 8 sessions) -->
     <div class="plan-card plan-card--popular" id="card-pro">
       <span class="plan-badge">Most recommended</span>
-      <h3 class="plan-name">Pro</h3>
-      <p class="plan-tagline">Eight private conversations a month for deeper, ongoing guidance.</p>
+      <h3 class="plan-name">Deeper</h3>
+      <p class="plan-tagline">Two a week. For when something is heavy and you want to work through it.</p>
       <div class="plan-price-wrap">
         <span class="plan-currency">₦</span>
         <span class="plan-price">45,000</span>
@@ -371,17 +371,17 @@
         <li>Personal safety plan with direct check-ins</li>
       </ul>
       <button type="button" class="btn btn-primary btn-block select-plan-btn"
-              onclick="selectPlan('pro', 45000, 'Pro Plan')"
+              onclick="selectPlan('pro', 45000, 'Deeper Plan')"
               style="color:#FFFFFF !important;font-weight:700;">
-        Choose Pro
+        Choose Deeper
       </button>
     </div>
 
-    <!-- Max Plan (₦65,000 / 12 sessions) -->
+    <!-- Intensive Plan (₦65,000 / 12 sessions) -->
     <div class="plan-card" id="card-max">
       <span class="plan-badge" style="background:var(--coeus-blue);color:#FFFFFF;">Comprehensive</span>
-      <h3 class="plan-name">Max</h3>
-      <p class="plan-tagline">Twelve private conversations a month for comprehensive, intensive care.</p>
+      <h3 class="plan-name">Intensive</h3>
+      <p class="plan-tagline">Three a week. For a hard season.</p>
       <div class="plan-price-wrap">
         <span class="plan-currency">₦</span>
         <span class="plan-price">65,000</span>
@@ -395,9 +395,9 @@
         <li>Full personal care toolkit access</li>
       </ul>
       <button type="button" class="btn btn-outline btn-block select-plan-btn"
-              onclick="selectPlan('max', 65000, 'Max Plan')"
+              onclick="selectPlan('max', 65000, 'Intensive Plan')"
               style="font-weight:600;">
-        Choose Max
+        Choose Intensive
       </button>
     </div>
 
@@ -407,7 +407,7 @@
   <div class="payment-section" id="checkout-section">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
       <div>
-        <h3>Payment & checkout: <span id="selected-plan-display" style="color:var(--accent);">Basic Plan (₦25,000)</span></h3>
+        <h3>Payment & checkout: <span id="selected-plan-display" style="color:var(--accent);">Steady Plan (₦25,000)</span></h3>
         <p style="margin-bottom:0;">Select a payment method below to activate your sessions.</p>
       </div>
     </div>
@@ -473,9 +473,9 @@
           <div class="plan-selector-box">
             <label class="plan-option-label">
               <div style="display:flex;align-items:center;gap:0.75rem;">
-                <input type="radio" name="plan" value="basic" checked onchange="onRadioPlanChange('basic', 25000, 'Basic Plan')">
+                <input type="radio" name="plan" value="basic" checked onchange="onRadioPlanChange('basic', 25000, 'Steady Plan')">
                 <div>
-                  <strong style="color:#fff;font-size:0.9rem;">Basic Plan</strong>
+                  <strong style="color:#fff;font-size:0.9rem;">Steady Plan</strong>
                   <span style="display:block;font-size:0.78rem;color:var(--text-muted);">4 Therapy Sessions</span>
                 </div>
               </div>
@@ -484,9 +484,9 @@
 
             <label class="plan-option-label">
               <div style="display:flex;align-items:center;gap:0.75rem;">
-                <input type="radio" name="plan" value="pro" onchange="onRadioPlanChange('pro', 45000, 'Pro Plan')">
+                <input type="radio" name="plan" value="pro" onchange="onRadioPlanChange('pro', 45000, 'Deeper Plan')">
                 <div>
-                  <strong style="color:#fff;font-size:0.9rem;">Pro Plan</strong>
+                  <strong style="color:#fff;font-size:0.9rem;">Deeper Plan</strong>
                   <span style="display:block;font-size:0.78rem;color:var(--text-muted);">8 Therapy Sessions</span>
                 </div>
               </div>
@@ -495,9 +495,9 @@
 
             <label class="plan-option-label">
               <div style="display:flex;align-items:center;gap:0.75rem;">
-                <input type="radio" name="plan" value="max" onchange="onRadioPlanChange('max', 65000, 'Max Plan')">
+                <input type="radio" name="plan" value="max" onchange="onRadioPlanChange('max', 65000, 'Intensive Plan')">
                 <div>
-                  <strong style="color:#fff;font-size:0.9rem;">Max Plan</strong>
+                  <strong style="color:#fff;font-size:0.9rem;">Intensive Plan</strong>
                   <span style="display:block;font-size:0.78rem;color:var(--text-muted);">12 Therapy Sessions</span>
                 </div>
               </div>
@@ -582,7 +582,7 @@
                 <div style="display:flex;align-items:center;gap:0.75rem;">
                   <input type="radio" name="plan" value="basic" checked id="test-radio-basic">
                   <div>
-                    <strong style="color:#fff;font-size:0.9rem;">Basic Plan</strong>
+                    <strong style="color:#fff;font-size:0.9rem;">Steady Plan</strong>
                     <span style="display:block;font-size:0.78rem;color:var(--text-muted);">Allocate 4 Therapy Sessions</span>
                   </div>
                 </div>
@@ -593,7 +593,7 @@
                 <div style="display:flex;align-items:center;gap:0.75rem;">
                   <input type="radio" name="plan" value="pro" id="test-radio-pro">
                   <div>
-                    <strong style="color:#fff;font-size:0.9rem;">Pro Plan</strong>
+                    <strong style="color:#fff;font-size:0.9rem;">Deeper Plan</strong>
                     <span style="display:block;font-size:0.78rem;color:var(--text-muted);">Allocate 8 Therapy Sessions</span>
                   </div>
                 </div>
@@ -604,7 +604,7 @@
                 <div style="display:flex;align-items:center;gap:0.75rem;">
                   <input type="radio" name="plan" value="max" id="test-radio-max">
                   <div>
-                    <strong style="color:#fff;font-size:0.9rem;">Max Plan</strong>
+                    <strong style="color:#fff;font-size:0.9rem;">Intensive Plan</strong>
                     <span style="display:block;font-size:0.78rem;color:var(--text-muted);">Allocate 12 Therapy Sessions</span>
                   </div>
                 </div>
@@ -681,16 +681,16 @@
     });
   }
 
-  // Pre-select plan if passed in query string (?plan=pro or ?plan=max or ?plan=basic)
+  // Pre-select plan from the query string (?plan=steady|deeper|intensive; old basic|pro|max links still work)
   document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
     const planParam = urlParams.get('plan');
-    if (planParam === 'pro') {
-      selectPlan('pro', 45000, 'Pro Plan');
-    } else if (planParam === 'max') {
-      selectPlan('max', 65000, 'Max Plan');
-    } else if (planParam === 'basic') {
-      selectPlan('basic', 25000, 'Basic Plan');
+    if (planParam === 'deeper' || planParam === 'pro') {
+      selectPlan('pro', 45000, 'Deeper Plan');
+    } else if (planParam === 'intensive' || planParam === 'max') {
+      selectPlan('max', 65000, 'Intensive Plan');
+    } else if (planParam === 'steady' || planParam === 'basic') {
+      selectPlan('basic', 25000, 'Steady Plan');
     }
   });
 </script>

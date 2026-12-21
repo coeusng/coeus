@@ -274,7 +274,7 @@ class TherapistViewsTests(TestCase):
     def setUp(self):
         self.client = Client()
         self.therapist = User.objects.create_user(
-            email="therapist@coeus.ng",
+            email="therapist@example.com",
             password="therapistpass",
             role="admin",
         )
@@ -303,14 +303,14 @@ class TherapistViewsTests(TestCase):
         self.assertTemplateUsed(response, "core/therapist/login.html")
 
     def test_therapist_login_redirect_when_already_authenticated(self):
-        self.client.login(username="therapist@coeus.ng", password="therapistpass")
+        self.client.login(username="therapist@example.com", password="therapistpass")
         response = self.client.get(reverse("therapist_login"))
         self.assertRedirects(response, reverse("therapist_dashboard"))
 
     def test_therapist_login_invalid_credentials(self):
         response = self.client.post(
             reverse("therapist_login"),
-            {"email": "therapist@coeus.ng", "password": "wrongpassword"},
+            {"email": "therapist@example.com", "password": "wrongpassword"},
         )
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Invalid credentials. Please try again.")
@@ -326,7 +326,7 @@ class TherapistViewsTests(TestCase):
     def test_therapist_login_success(self):
         response = self.client.post(
             reverse("therapist_login"),
-            {"email": "therapist@coeus.ng", "password": "therapistpass"},
+            {"email": "therapist@example.com", "password": "therapistpass"},
         )
         self.assertRedirects(response, reverse("therapist_dashboard"))
 
@@ -341,7 +341,7 @@ class TherapistViewsTests(TestCase):
             status="pending",
         )
 
-        self.client.login(username="therapist@coeus.ng", password="therapistpass")
+        self.client.login(username="therapist@example.com", password="therapistpass")
         response = self.client.get(reverse("therapist_dashboard"))
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.context["total_patients"], 1)
@@ -369,7 +369,7 @@ class TherapistViewsTests(TestCase):
             risk_level="normal",
         )
 
-        self.client.login(username="therapist@coeus.ng", password="therapistpass")
+        self.client.login(username="therapist@example.com", password="therapistpass")
 
         # Full list
         response = self.client.get(reverse("therapist_patients"))
@@ -396,7 +396,7 @@ class TherapistViewsTests(TestCase):
             date=datetime.date.today(),
         )
 
-        self.client.login(username="therapist@coeus.ng", password="therapistpass")
+        self.client.login(username="therapist@example.com", password="therapistpass")
         response = self.client.get(
             reverse("therapist_patient_detail", kwargs={"patient_id": self.patient.id})
         )
@@ -406,7 +406,7 @@ class TherapistViewsTests(TestCase):
         self.assertNotContains(response, "SUPER_CONFIDENTIAL_JOURNAL_CONTENT_12345")
 
     def test_therapist_patient_detail_add_session_note(self):
-        self.client.login(username="therapist@coeus.ng", password="therapistpass")
+        self.client.login(username="therapist@example.com", password="therapistpass")
 
         # Empty note submission fails with error
         response_empty = self.client.post(
@@ -442,7 +442,7 @@ class TherapistViewsTests(TestCase):
             status="pending",
         )
 
-        self.client.login(username="therapist@coeus.ng", password="therapistpass")
+        self.client.login(username="therapist@example.com", password="therapistpass")
 
         # GET request should be rejected (require_POST)
         get_resp = self.client.get(
@@ -488,7 +488,7 @@ class TherapistViewsTests(TestCase):
             status="confirmed",
         )
 
-        self.client.login(username="therapist@coeus.ng", password="therapistpass")
+        self.client.login(username="therapist@example.com", password="therapistpass")
         response = self.client.get(reverse("therapist_dashboard"))
         self.assertEqual(response.status_code, 200)
 
@@ -506,7 +506,7 @@ class TherapistViewsTests(TestCase):
         self.assertContains(response, "Clinical File →")
 
     def test_therapist_directory_search_clear_button(self):
-        self.client.login(username="therapist@coeus.ng", password="therapistpass")
+        self.client.login(username="therapist@example.com", password="therapistpass")
         # Search without q should not show Clear button
         resp_no_q = self.client.get(reverse("therapist_patients"))
         self.assertNotContains(resp_no_q, "Clear</a>")
@@ -516,7 +516,7 @@ class TherapistViewsTests(TestCase):
         self.assertContains(resp_with_q, "Clear</a>")
 
     def test_therapist_landing_and_signin_redirects(self):
-        self.client.login(username="therapist@coeus.ng", password="therapistpass")
+        self.client.login(username="therapist@example.com", password="therapistpass")
         # Landing redirects to therapist_dashboard
         resp_landing = self.client.get(reverse("landing"))
         self.assertRedirects(resp_landing, reverse("therapist_dashboard"))
@@ -536,7 +536,7 @@ class TherapistViewsTests(TestCase):
             sender_bank="Zenith Bank",
             reference="ZEN-9988",
         )
-        self.client.login(username="therapist@coeus.ng", password="therapistpass")
+        self.client.login(username="therapist@example.com", password="therapistpass")
         response = self.client.get(reverse("therapist_dashboard"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Pending Bank Transfers & Subscriptions")
@@ -555,7 +555,7 @@ class TherapistViewsTests(TestCase):
             sender_bank="Zenith Bank",
             reference="ZEN-9988",
         )
-        self.client.login(username="therapist@coeus.ng", password="therapistpass")
+        self.client.login(username="therapist@example.com", password="therapistpass")
 
         # Confirm
         post_confirm = self.client.post(
@@ -589,7 +589,7 @@ class TherapistViewsTests(TestCase):
         self.assertFalse(self.patient.has_active_subscription)
 
     def test_therapist_patients_and_detail_subscription_display(self):
-        self.client.login(username="therapist@coeus.ng", password="therapistpass")
+        self.client.login(username="therapist@example.com", password="therapistpass")
         # Patient initially has no active plan
         resp_p = self.client.get(reverse("therapist_patients"))
         self.assertContains(resp_p, "No Active Plan")
@@ -608,10 +608,10 @@ class TherapistViewsTests(TestCase):
         )
 
         resp_p2 = self.client.get(reverse("therapist_patients"))
-        self.assertContains(resp_p2, "Pro")
+        self.assertContains(resp_p2, "Deeper")
 
         resp_detail = self.client.get(reverse("therapist_patient_detail", kwargs={"patient_id": self.patient.id}))
-        self.assertContains(resp_detail, "Pro")
+        self.assertContains(resp_detail, "Deeper")
 
 
 class PatientAuthAndOnboardingTests(TestCase):
@@ -835,7 +835,7 @@ class PatientDashboardAndFeaturesTests(TestCase):
         )
 
         therapist = User.objects.create_user(
-            email="therapist_slot_test@coeus.ng",
+            email="therapist_slot_test@example.com",
             password="docpass",
             role="therapist",
         )
@@ -888,9 +888,10 @@ class PatientDashboardAndFeaturesTests(TestCase):
     def test_subscribe_page_renders_plans_and_bank_details(self):
         response = self.client.get(reverse("subscribe"))
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Basic")
-        self.assertContains(response, "Pro")
-        self.assertContains(response, "Max")
+        self.assertContains(response, "Steady")
+        self.assertContains(response, "Deeper")
+        self.assertContains(response, "Intensive")
+        self.assertNotContains(response, "Choose Basic")
         self.assertContains(response, "0000000000")
         self.assertContains(response, "Test Bank")
         self.assertContains(response, "Paystack")
@@ -1160,9 +1161,9 @@ def _active_sub(user, sessions=4):
 
 class ClinicianScopingTests(TestCase):
     def setUp(self):
-        self.t1 = User.objects.create_user(email="t1@coeus.ng", password="pw", role="therapist")
-        self.t2 = User.objects.create_user(email="t2@coeus.ng", password="pw", role="therapist")
-        self.admin = User.objects.create_user(email="lead@coeus.ng", password="pw", role="admin")
+        self.t1 = User.objects.create_user(email="t1@example.com", password="pw", role="therapist")
+        self.t2 = User.objects.create_user(email="t2@example.com", password="pw", role="therapist")
+        self.admin = User.objects.create_user(email="lead@example.com", password="pw", role="admin")
         self.mine = _make_patient("mine@example.com", "Mine", risk="high")
         self.other = _make_patient("other@example.com", "Other", risk="high")
         self.my_appt = Appointment.objects.create(
@@ -1237,7 +1238,7 @@ class ClinicianScopingTests(TestCase):
 class ClientSecurityTests(TestCase):
     def setUp(self):
         self.patient = _make_patient("p@example.com", "Pat")
-        self.therapist = User.objects.create_user(email="doc@coeus.ng", password="pw", role="therapist")
+        self.therapist = User.objects.create_user(email="doc@example.com", password="pw", role="therapist")
         self.c = Client()
         self.c.force_login(self.patient)
 
@@ -1292,7 +1293,7 @@ class BookingValidationTests(TestCase):
     def setUp(self):
         self.patient = _make_patient("b@example.com")
         self.sub = _active_sub(self.patient, sessions=2)
-        self.therapist = User.objects.create_user(email="slot@coeus.ng", password="pw", role="therapist")
+        self.therapist = User.objects.create_user(email="slot@example.com", password="pw", role="therapist")
         self.day = timezone.localdate() + datetime.timedelta(days=3)
         TherapistAvailability.objects.create(
             therapist=self.therapist, day_of_week=self.day.weekday(),
@@ -1331,7 +1332,7 @@ class BookingValidationTests(TestCase):
 
 class CrisisAlertTests(TestCase):
     def setUp(self):
-        self.admin = User.objects.create_user(email="lead@coeus.ng", password="pw", role="admin")
+        self.admin = User.objects.create_user(email="lead@example.com", password="pw", role="admin")
         self.patient = _make_patient("risk@example.com", "Risk")
         self.c = Client()
         self.c.force_login(self.patient)
@@ -1345,7 +1346,7 @@ class CrisisAlertTests(TestCase):
         self.patient.onboarding.refresh_from_db()
         self.assertEqual(self.patient.onboarding.risk_level, "high")
         self.assertTrue(Notification.objects.filter(user=self.admin, title__startswith="URGENT").exists())
-        self.assertTrue(any("lead@coeus.ng" in m.to for m in mail.outbox))
+        self.assertTrue(any("lead@example.com" in m.to for m in mail.outbox))
         alert = next(m for m in mail.outbox if "URGENT" in m.subject)
         self.assertNotIn("PHQ", alert.body)  # no clinical detail in email
 
@@ -1524,3 +1525,37 @@ class PaystackTests(TestCase):
         resp = self.c.post(reverse("paystack_start"), {"plan": "pro"})
         self.assertRedirects(resp, reverse("subscribe"))
         self.assertContains(self.c.get(reverse("subscribe")), "Card payments coming soon")
+
+
+class LandingPageBriefTests(TestCase):
+    """Homepage copy from the Dec 2026 developer brief."""
+
+    def test_landing_copy(self):
+        resp = self.client.get(reverse("landing"))
+        self.assertEqual(resp.status_code, 200)
+        html = resp.content.decode()
+        for text in [
+            "Mental Health Support within reach",
+            "Help is not a last resort. It is a starting point. Make your “I’m Fine” real.",
+            "Keep it simple",
+            "Access to licensed professionals",
+            "Dignified clinical continuity",
+            "Choose the pace that suits you",
+            "Choose Steady", "Choose Deeper →", "Choose Intensive",
+            "Need help right now?",
+            'href="tel:+2348107094426"',
+            "Call +234 810 709 4426",
+            "Questions",
+            "Start with one honest sentence.",
+            "mailto:coeusng2026@gmail.com",
+        ]:
+            self.assertIn(text, html)
+        import re
+        body = html.split("<body", 1)[1]
+        visible = re.sub(r"<!--.*?-->|<[^>]+>", " ", body, flags=re.S)
+        self.assertNotIn("coeus.ng", body)
+        for gone in ["coeus.ng", "0800", "Pidgin", "Yorùbá", "Igbo", "Hausa", "Lagos",
+                     "Abuja", "Ibadan", "Port Harcourt", "Choose Basic", "Choose Pro",
+                     "Choose Max", "Total mental wellness", "—", "!"]:
+            self.assertNotIn(gone, visible, gone)
+        self.assertEqual(html.count('class="faq-item"'), 5)

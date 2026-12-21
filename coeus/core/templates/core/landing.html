@@ -1,7 +1,7 @@
 {% extends "core/base.html" %}
 {% load static %}
 
-{% block title %}COEUS — Total mental wellness. Uncompromising privacy.{% endblock %}
+{% block title %}COEUS | Mental Health Support within reach{% endblock %}
 
 {% block body %}
 
@@ -29,16 +29,15 @@
       </div>
 
       <h1 class="hero-headline">
-        Total mental wellness.<br>
-        <em>Uncompromising</em> privacy.
+        Mental Health Support within reach
       </h1>
 
       <p class="hero-sub">
-        COEUS is a private, clinically grounded sanctuary for your mind. Reflect daily in personal journals, receive thoughtful guidance, and speak with licensed therapists—designed from day one so your vulnerable moments are never commodified.
+        Help is not a last resort. It is a starting point. Make your “I’m Fine” real.
       </p>
 
       <div class="hero-ctas">
-        <a href="{% url 'signup' %}" class="btn btn-primary btn-lg" style="color:#FFFFFF !important;">Get talking</a>
+        <a href="{% url 'signup' %}" class="btn btn-primary btn-lg" style="color:#FFFFFF !important;">Get Talking</a>
       </div>
 
       <!-- Micro-guarantees -->
@@ -94,102 +93,35 @@
   </div>
 </section>
 
-<!-- ── CONCIERGE CARE & PRACTITIONERS ── -->
+<!-- ── FEATURES ── -->
 <section class="bento-section" id="features">
   <div class="container">
-    <div>
-      <span class="section-tag">Concierge care</span>
-      <h2 class="section-title">Engineered for trust. Designed for peace.</h2>
-      <p class="section-sub">
-        A mental health platform should feel like a vault for your emotions, not a social feed competing for your attention.
-      </p>
+    <div style="text-align:center;">
+      <h2 class="section-title">Keep it simple</h2>
     </div>
 
-    <div class="bento-grid">
-      <!-- Bento Card 1: Private Space (Span 7) -->
-      <div class="bento-card bento-card--accent bento-span-7">
-        <div>
-          <div class="bento-card-top">
-            <div class="bento-icon-box">🌿</div>
-            <span class="bento-badge">Quiet sanctuary</span>
-          </div>
-          <h3 class="bento-title">A completely private space for your thoughts</h3>
-          <p class="bento-desc">
-            Your personal journals and daily reflections stay private to you. We have designed our platform so no outside eyes, marketing algorithms, or third parties can ever read what you share.
-          </p>
-        </div>
-        <div class="bento-visual">
-          <div style="font-size:0.85rem;font-weight:600;color:var(--deep-teal);display:flex;align-items:center;gap:0.5rem;">
-            <span>🛡️</span>
-            <span>Always private · Always protected · Zero ads</span>
-          </div>
-        </div>
+    <div class="bento-grid bento-grid--single">
+      <div class="bento-card bento-card--accent bento-card--feature">
+        <div class="bento-icon-box" style="margin:0 auto 1.25rem;">🤝</div>
+        <h3 class="bento-title">Access to licensed professionals</h3>
+        <p class="bento-desc" style="margin-bottom:0;">
+          Speak with licensed professionals online, from wherever you are.
+        </p>
       </div>
+    </div>
+  </div>
+</section>
 
-      <!-- Bento Card 2: Cultural Attunement (Span 5) -->
-      <div class="bento-card bento-span-5">
-        <div>
-          <div class="bento-card-top">
-            <div class="bento-icon-box">🗣️</div>
-            <span class="bento-badge">Multilingual</span>
-          </div>
-          <h3 class="bento-title">Culturally attuned care</h3>
-          <p class="bento-desc">
-            Speak your truth naturally. Whether you express yourself in Pidgin ("body dey heavy me"), Yorùbá, Igbo, Hausa, or English, COEUS understands Nigerian nuances with deep cultural empathy.
-          </p>
-        </div>
-        <div class="bento-visual">
-          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-            <span class="tp-tag">English</span>
-            <span class="tp-tag">Pidgin</span>
-            <span class="tp-tag">Yorùbá</span>
-            <span class="tp-tag">Igbo</span>
-            <span class="tp-tag">Hausa</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bento Card 3: Discreet Device Access (Span 5) -->
-      <div class="bento-card bento-span-5">
-        <div>
-          <div class="bento-card-top">
-            <div class="bento-icon-box">🔒</div>
-            <span class="bento-badge">Discreet access</span>
-          </div>
-          <h3 class="bento-title">Protected on your personal device</h3>
-          <p class="bento-desc">
-            Access your personal sanctuary seamlessly whenever you need a peaceful moment, locked behind your device's biometric security so only you can enter.
-          </p>
-        </div>
-        <div class="bento-visual">
-          <div style="font-size:0.82rem;font-weight:600;color:var(--deep-teal);display:flex;align-items:center;gap:0.5rem;">
-            <span>✨</span>
-            <span>Biometric access · Zero unnecessary notifications</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bento Card 4: Clinical Continuity (Span 7) — id="practitioners" -->
-      <div class="bento-card bento-card--green bento-span-7" id="practitioners">
-        <div>
-          <div class="bento-card-top">
-            <div class="bento-icon-box">🤝</div>
-            <span class="bento-badge">Licensed practitioners</span>
-          </div>
-          <h3 class="bento-title">Dignified clinical continuity</h3>
-          <p class="bento-desc">
-            You are never left navigating life alone. When you feel ready for professional support, connect directly with vetted Nigerian psychologists for confidential one-on-one sessions.
-          </p>
-        </div>
-        <div class="bento-visual">
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
-            <div>
-              <strong style="font-size:0.88rem;color:var(--deep-teal);display:block;">Licensed clinical partners</strong>
-              <span style="font-size:0.75rem;color:var(--mist-blue);">Accredited counsellors across Lagos, Abuja, Ibadan & PH</span>
-            </div>
-            <a href="{% url 'appointment_book' %}" class="btn btn-primary" style="padding:0.4rem 1rem;font-size:0.78rem;color:#FFFFFF !important;">Book a session →</a>
-          </div>
-        </div>
+<!-- ── PRACTITIONERS ── -->
+<section class="practitioners-section" id="practitioners">
+  <div class="container">
+    <div class="bento-card bento-card--green practitioners-card">
+      <h2 class="section-title">Dignified clinical continuity</h2>
+      <p class="bento-desc">
+        You do not have to work it out alone. Speak with vetted, accredited professionals when you are ready. Sessions are online, so where you live does not matter.
+      </p>
+      <div>
+        <a href="{% url 'appointment_book' %}" class="btn btn-primary" style="color:#FFFFFF !important;">Book a session →</a>
       </div>
     </div>
   </div>
@@ -221,18 +153,15 @@
   <div class="container">
     <div style="text-align:center;max-width:680px;margin:0 auto;">
       <span class="section-tag">Transparent membership</span>
-      <h2 class="section-title">Invest in mental clarity without hidden traps.</h2>
-      <p class="section-sub" style="margin:0 auto;">
-        Choose the level of clinical support that fits your rhythm. Flexible plans with direct Nigerian bank transfer and card payments.
-      </p>
+      <h2 class="section-title">Choose the pace that suits you</h2>
     </div>
 
     <div class="pricing-grid">
-      <!-- Basic Plan -->
+      <!-- Steady Plan -->
       <div class="pricing-card">
         <div>
-          <h3 class="pricing-plan-title">Basic</h3>
-          <p class="pricing-plan-desc">Four private conversations a month for steady, personal support.</p>
+          <h3 class="pricing-plan-title">Steady</h3>
+          <p class="pricing-plan-desc">One a week. A regular place to think out loud.</p>
           <div class="pricing-amount-box">
             <span class="pricing-currency">₦</span>
             <span class="pricing-figure">25,000</span>
@@ -257,17 +186,17 @@
             </li>
           </ul>
         </div>
-        <a href="{% url 'subscribe' %}?plan=basic" class="btn btn-outline" style="width:100%;text-align:center;">
-          Choose Basic
+        <a href="{% url 'subscribe' %}?plan=steady" class="btn btn-outline" style="width:100%;text-align:center;">
+          Choose Steady
         </a>
       </div>
 
-      <!-- Pro Plan (Most Recommended) -->
+      <!-- Deeper Plan (Most Recommended) -->
       <div class="pricing-card pricing-card--popular">
         <span class="pricing-popular-pill">Most recommended</span>
         <div>
-          <h3 class="pricing-plan-title">Pro</h3>
-          <p class="pricing-plan-desc">Eight private conversations a month for deeper, ongoing guidance.</p>
+          <h3 class="pricing-plan-title">Deeper</h3>
+          <p class="pricing-plan-desc">Two a week. For when something is heavy and you want to work through it.</p>
           <div class="pricing-amount-box">
             <span class="pricing-currency">₦</span>
             <span class="pricing-figure">45,000</span>
@@ -292,16 +221,16 @@
             </li>
           </ul>
         </div>
-        <a href="{% url 'subscribe' %}?plan=pro" class="btn btn-primary" style="width:100%;text-align:center;color:#FFFFFF !important;">
-          Choose Pro →
+        <a href="{% url 'subscribe' %}?plan=deeper" class="btn btn-primary" style="width:100%;text-align:center;color:#FFFFFF !important;">
+          Choose Deeper →
         </a>
       </div>
 
-      <!-- Max Plan -->
+      <!-- Intensive Plan -->
       <div class="pricing-card">
         <div>
-          <h3 class="pricing-plan-title">Max</h3>
-          <p class="pricing-plan-desc">Twelve private conversations a month for comprehensive, intensive care.</p>
+          <h3 class="pricing-plan-title">Intensive</h3>
+          <p class="pricing-plan-desc">Three a week. For a hard season.</p>
           <div class="pricing-amount-box">
             <span class="pricing-currency">₦</span>
             <span class="pricing-figure">65,000</span>
@@ -326,36 +255,79 @@
             </li>
           </ul>
         </div>
-        <a href="{% url 'subscribe' %}?plan=max" class="btn btn-outline" style="width:100%;text-align:center;">
-          Choose Max
+        <a href="{% url 'subscribe' %}?plan=intensive" class="btn btn-outline" style="width:100%;text-align:center;">
+          Choose Intensive
         </a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── FOOTER & CRISIS CARE BANNER ── -->
-<footer>
+<!-- ── CRISIS SUPPORT ── -->
+<section class="crisis-section" id="crisis">
   <div class="container">
-
-    <!-- Crisis Ribbon Banner -->
-    <div class="crisis-banner">
+    <div class="crisis-banner" style="margin-top:0;">
       <div class="crisis-banner-content">
         <div class="crisis-banner-icon">🤝</div>
         <div>
-          <div class="crisis-banner-title">Immediate crisis care available 24/7</div>
+          <h2 class="crisis-banner-title">Need help right now?</h2>
           <div class="crisis-banner-text">
-            If you or someone you know is in acute danger or emotional crisis, immediate help is available. You don't have to carry this alone.
+            If you or someone near you is in danger, call this number now.
           </div>
         </div>
       </div>
-      <a href="tel:08000000000" class="crisis-banner-btn">
-        Crisis hotline: 0800-COEUS-CARE
+      <a href="tel:+2348107094426" class="crisis-banner-btn">
+        Call +234 810 709 4426
       </a>
     </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div style="text-align:center;">
+      <h2 class="section-title">Questions</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary class="faq-question">Will my employer or family find out?</summary>
+        <div class="faq-answer"><p>COEUS does not share your details, your private reflections or your sessions with anyone outside your care. Sessions are strictly confidential. The only exceptions are imminent risk of severe harm, suspected abuse of a minor or vulnerable person, or a court order.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">How do sessions work?</summary>
+        <div class="faq-answer"><p>Sessions are one-on-one with a licensed professional and are held online, so you can attend from wherever you are. Choose a plan, then book a time that suits you.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">What if I am not sure I need therapy?</summary>
+        <div class="faq-answer"><p>You do not need a diagnosis or a crisis to start. Many people begin because they are stretched, overwhelmed or simply tired of saying “I’m fine”. You can begin with a private journal entry and book a session when you are ready.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">Who are the therapists, and are they licensed?</summary>
+        <div class="faq-answer"><p>Every professional on COEUS is vetted and accredited. You can book a session with a licensed Nigerian psychologist or counsellor.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">What happens if I am in crisis?</summary>
+        <div class="faq-answer"><p>If you or someone near you is in danger, call <a href="tel:+2348107094426" class="faq-tel">+234 810 709 4426</a> now.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ── CLOSING CALL TO ACTION ── -->
+<section class="closing-cta">
+  <div class="container">
+    <p class="closing-cta-line">Start with one honest sentence.</p>
+    <a href="{% url 'signup' %}" class="btn btn-primary btn-lg">Get Talking</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
 
     <!-- Limits of Confidentiality Disclaimer -->
-    <div class="footer-disclaimer" style="margin-top:2.5rem;padding:1.5rem;background:rgba(227,242,238,0.5);border:1px solid rgba(110,159,174,0.25);border-radius:12px;font-size:0.82rem;line-height:1.6;color:var(--text-muted);">
+    <div class="footer-disclaimer" style="padding:1.5rem;background:rgba(227,242,238,0.5);border:1px solid rgba(110,159,174,0.25);border-radius:12px;font-size:0.82rem;line-height:1.6;color:var(--text-muted);">
       <strong style="color:var(--deep-teal);display:block;margin-bottom:0.35rem;">Limits of confidentiality:</strong>
       Your privacy and trust are our highest priorities. All sessions and reflections are held in strict clinical confidentiality. However, in accordance with professional ethical standards and Nigerian law, confidentiality may be broken if there is an imminent risk of severe harm to yourself or others, suspected abuse of a minor or vulnerable individual, or a court order requiring disclosure. In such rare emergencies, our duty of care requires us to reach out to appropriate support services to protect human life.
     </div>
@@ -367,6 +339,7 @@
           <img src="{% static 'img/coeuslogo.jpeg' %}" alt="COEUS" class="footer-logo-img" />
         </div>
         <p class="footer-copy" style="margin-top:0.4rem;">© 2026 COEUS. Built with dignity for young Nigerians.</p>
+        <p class="footer-copy" style="margin-top:0.4rem;"><a href="mailto:coeusng2026@gmail.com">coeusng2026@gmail.com</a></p>
       </div>
       <ul class="footer-links">
         <li><a href="{% url 'landing' %}">Home</a></li>
@@ -374,7 +347,7 @@
         <li><a href="#practitioners">Practitioners</a></li>
         <li><a href="{% url 'privacy' %}">Privacy policy</a></li>
         <li><a href="{% url 'therapist_login' %}" style="color:var(--coeus-blue);">Therapist portal →</a></li>
-        <li><a href="mailto:hello@coeus.ng">Contact</a></li>
+        <li><a href="mailto:coeusng2026@gmail.com">Contact</a></li>
       </ul>
     </div>
   </div>

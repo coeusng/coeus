@@ -855,7 +855,7 @@ def instant_test_activate(request):
     )
     messages.success(
         request,
-        f"✅ Demo: Your {plan_info['name']} is now active with {sessions} therapy sessions! You can now book."
+        f"✅ Demo: Your {plan_info['name']} plan is now active with {sessions} therapy sessions! You can now book."
     )
     return redirect("appointment_book")
 
