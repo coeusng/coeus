@@ -68,6 +68,16 @@
   </div>
 
   <script>
+    // Label each table cell with its column heading, so tables can stack into cards on phones
+    document.querySelectorAll('.tp-table').forEach((table) => {
+      const heads = [...table.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+      table.querySelectorAll('tbody tr').forEach((row) => {
+        [...row.children].forEach((td, i) => {
+          if (heads[i] && !td.hasAttribute('colspan')) td.setAttribute('data-label', heads[i]);
+        });
+      });
+    });
+
     // Mobile sidebar toggle
     const toggle = document.getElementById('tp-menu-toggle');
     const sidebar = document.querySelector('.tp-sidebar');

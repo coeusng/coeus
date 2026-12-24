@@ -68,7 +68,7 @@
   /* Grid of plans */
   .sub-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 1.5rem;
     margin-bottom: 3rem;
   }
@@ -206,6 +206,44 @@
   }
   .pay-tab-content {
     display: none;
+  }
+
+  @media (max-width: 640px) {
+    .sub-page {
+      padding: 1.75rem 1rem 4rem;
+    }
+    .sub-title {
+      font-size: 1.85rem;
+    }
+    .sub-active-banner {
+      background: linear-gradient(135deg, rgba(227, 242, 238, 0.9) 0%, rgba(244, 239, 232, 0.9) 100%);
+      padding: 1.25rem;
+    }
+    .sub-active-banner > div:last-child,
+    .sub-active-banner .btn {
+      width: 100%;
+    }
+    .plan-card {
+      padding: 1.75rem 1.25rem;
+    }
+    .plan-tagline {
+      min-height: 0;
+    }
+    .payment-section {
+      padding: 1.5rem 1.1rem;
+    }
+    .pay-tabs {
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      overflow-x: visible;
+    }
+    .pay-tab-btn {
+      flex: 1 1 auto;
+      justify-content: center;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.82rem;
+      white-space: normal;
+    }
   }
   .pay-tab-content--active {
     display: block;
@@ -540,7 +578,7 @@
         <form method="post" action="{% url 'paystack_start' %}" id="paystack-form">
           {% csrf_token %}
           <input type="hidden" name="plan" id="paystack-plan-input" value="basic">
-          <button type="submit" class="btn btn-primary" style="width:100%;padding:0.85rem;color:#FFFFFF !important;font-weight:700;">
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:0.85rem;color:#FFFFFF !important;font-weight:700;gap:0.3em;flex-wrap:wrap;">
             Pay <span id="paystack-amount-display">₦25,000</span> with Paystack →
           </button>
         </form>

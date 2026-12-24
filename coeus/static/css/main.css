@@ -134,7 +134,7 @@ section {
    NAV (Landing page topbar)
 =========================== */
 
-body:not(.tp-body) nav {
+body:not(.tp-body) nav:not(.db-bottom-bar) {
   position: fixed;
   top: 0;
   left: 0;
@@ -1138,14 +1138,14 @@ body:not(.tp-body) nav {
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   margin-top: 3.5rem;
 }
 
 @media (min-width: 900px) {
   .pricing-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -2945,7 +2945,20 @@ footer {
 
 @media (max-width: 640px) {
   .nav-links {
+    gap: 0;
+  }
+
+  .nav-links li:not(:last-child) {
     display: none;
+  }
+
+  .nav-links .btn {
+    opacity: 1;
+  }
+
+  .nav-inner {
+    height: 64px;
+    padding: 0 1rem;
   }
 
   .hero-ctas {
@@ -3157,6 +3170,7 @@ footer {
 
 .tp-main {
   flex: 1;
+  min-width: 0;
   margin-left: 260px;
   padding: 2.5rem 3rem;
   min-height: 100vh;
@@ -3604,12 +3618,13 @@ footer {
 
 .tp-detail-grid {
   display: grid;
-  grid-template-columns: 1fr 380px;
+  grid-template-columns: minmax(0, 1fr) 380px;
   gap: 1.75rem;
   align-items: start;
 }
 
 .tp-detail-col {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
@@ -3803,7 +3818,7 @@ footer {
 
 @media (max-width: 1024px) {
   .tp-detail-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .tp-card--sticky {
@@ -3981,4 +3996,230 @@ h2.crisis-banner-title {
 .closing-cta .btn-primary:hover {
   background: #FFFFFF;
   color: var(--deep-teal);
+}
+
+/* ===========================
+   MOBILE RESPONSIVENESS
+=========================== */
+
+/* Media never wider than its container */
+img, video, iframe {
+  max-width: 100%;
+}
+
+/* Dashboard header menu button (shown on small screens only) */
+.db-nav-toggle {
+  display: none;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(110, 159, 174, 0.35);
+  background: #FFFFFF;
+  color: var(--deep-teal);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.db-nav-menu-label {
+  display: none;
+}
+
+.db-nav-toggle-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 2px solid #FFFFFF;
+}
+
+@media (max-width: 860px) {
+  .db-nav-toggle {
+    display: inline-flex;
+  }
+
+  .db-nav-right--collapsible {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0.75rem;
+    left: 0.75rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 0.85rem;
+    background: #FFFFFF;
+    border: 1px solid rgba(110, 159, 174, 0.25);
+    border-radius: 16px;
+    box-shadow: 0 18px 40px rgba(31, 58, 77, 0.16);
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+  }
+
+  .db-nav-right--collapsible.is-open {
+    display: flex;
+  }
+
+  .db-nav-right--collapsible .db-nav-menu-label {
+    display: inline;
+  }
+
+  .db-nav-right--collapsible > .btn {
+    justify-content: flex-start;
+    width: 100%;
+    padding: 0.7rem 1rem !important;
+    font-size: 0.92rem !important;
+  }
+
+  .db-nav-right--collapsible .db-nav-name {
+    order: -1;
+    padding: 0.15rem 0.25rem 0.35rem;
+    font-weight: 600;
+    color: var(--deep-teal);
+    overflow-wrap: anywhere;
+  }
+
+  .db-nav-right--collapsible > a:last-child:not(.btn) {
+    padding: 0.35rem 0.25rem 0;
+  }
+}
+
+/* Therapist tables: stack each row into a labelled card on phones and tablets */
+@media (max-width: 1024px) {
+  .tp-table-wrap {
+    margin: 0;
+    overflow-x: visible;
+  }
+
+  .tp-table,
+  .tp-table tbody,
+  .tp-table tr,
+  .tp-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .tp-table thead {
+    display: none;
+  }
+
+  .tp-table tbody tr {
+    border: 1px solid rgba(110, 159, 174, 0.22);
+    border-radius: 14px;
+    padding: 0.35rem 0.95rem;
+    margin-bottom: 0.85rem;
+    background: #FFFFFF;
+  }
+
+  .tp-table tbody tr:hover {
+    background: #FFFFFF;
+  }
+
+  .tp-table td {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(110, 159, 174, 0.12);
+    overflow-wrap: anywhere;
+  }
+
+  .tp-table td:last-child {
+    border-bottom: none;
+  }
+
+  .tp-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mist-blue);
+  }
+}
+
+@media (max-width: 640px) {
+
+  .tp-main {
+    padding: 4.75rem 1rem 2rem;
+  }
+
+  .tp-card {
+    padding: 1.25rem 1rem;
+  }
+
+  .tp-card-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tp-card-header > :last-child {
+    flex-shrink: 0;
+  }
+}
+
+/* Crisis contacts: label on its own line, numbers underneath, on phones */
+@media (max-width: 480px) {
+  .crisis-label,
+  .cc-label {
+    min-width: 0;
+    flex: 0 0 100%;
+  }
+
+  .crisis-contacts li {
+    flex-wrap: wrap;
+    gap: 0.15rem 0.4rem;
+  }
+}
+
+/* Dashboard bottom bar: match the light theme */
+.db-bottom-bar {
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 1px solid rgba(110, 159, 174, 0.25);
+  box-shadow: 0 -6px 20px rgba(31, 58, 77, 0.06);
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+}
+
+.db-bottom-item {
+  color: var(--deep-teal);
+}
+
+/* Inputs at 16px stop iPhones zooming the page when a field is tapped */
+@media (max-width: 640px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="date"],
+  input[type="time"],
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Very small phones (iPhone SE and similar) */
+@media (max-width: 400px) {
+  .pricing-card {
+    padding: 2rem 1.25rem;
+  }
+
+  .tp-search-wrap {
+    gap: 0.5rem;
+  }
+
+  .tp-search-input {
+    min-width: 0;
+  }
+
+  .tp-btn--search {
+    padding: 0.65rem 1rem;
+  }
 }

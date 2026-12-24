@@ -56,7 +56,7 @@
       </div>
 
       <!-- Weekly Schedule Grid -->
-      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:1rem;margin-bottom:1.5rem;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr));gap:1rem;margin-bottom:1.5rem;">
         {% for day_name, slots in avail_by_day.items %}
           <div style="background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.85rem 1rem;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;">

@@ -12,7 +12,10 @@
       <a href="/" class="nav-logo">
         <img src="{% static 'img/coeuslogo.jpeg' %}" alt="COEUS" class="nav-logo-img" />
       </a>
-      <div class="db-nav-right">
+      <button type="button" class="db-nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="db-nav-menu">
+        <span aria-hidden="true">☰</span>{% if unread_msg_count > 0 or unread_notif_count > 0 %}<span class="db-nav-toggle-dot"></span>{% endif %}
+      </button>
+      <div class="db-nav-right db-nav-right--collapsible" id="db-nav-menu">
         {% if chat_therapist %}
           <a href="{% url 'chat_room' chat_therapist.id %}" class="btn btn-outline" style="padding:0.4rem 0.85rem;font-size:0.82rem;display:inline-flex;align-items:center;gap:0.35rem;position:relative;">
             <span>💬</span><span>Chat</span>
@@ -27,7 +30,7 @@
           <span>📊</span><span>Assessments</span>
         </a>
         <a href="{% url 'notifications' %}" class="btn btn-outline" style="padding:0.4rem 0.85rem;font-size:0.82rem;display:inline-flex;align-items:center;gap:0.35rem;position:relative;">
-          <span>🔔</span>
+          <span>🔔</span><span class="db-nav-menu-label">Notifications</span>
           {% if unread_notif_count > 0 %}
             <span style="background:var(--coeus-blue);color:#fff;border-radius:50%;width:18px;height:18px;font-size:0.7rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-left:0.2rem;">
               {{ unread_notif_count }}
